@@ -1,3 +1,3 @@
-module github.com/kaamel/modelprobe
+module github.com/cuihuan/modelprobe
 
 go 1.24

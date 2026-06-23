@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kaamel/modelprobe/prober"
+	"github.com/cuihuan/modelprobe/prober"
 )
 
 // pushFeishu posts a result card to a Feishu/Lark custom-bot webhook. Failures-first; red on

@@ -1,0 +1,17 @@
+# systemd oneshot: run one probe round. Paired with modelprobe.timer for "every 2 min".
+# Install (as root): copy the static binary to /usr/local/bin/modelprobe, drop this + the .timer
+# into /etc/systemd/system/, create /etc/modelprobe.env, then:
+#   systemctl daemon-reload && systemctl enable --now modelprobe.timer
+[Unit]
+Description=modelprobe — probe LLM gateway model availability (one round)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# Put secrets here, NOT in this unit. /etc/modelprobe.env (chmod 600):
+#   MODELPROBE_API_KEY=sk-xxx
+#   BASE_URL=https://api.example.com
+#   FEISHU_WEBHOOK=https://open.feishu.cn/open-apis/bot/v2/hook/xxx   # optional
+EnvironmentFile=/etc/modelprobe.env
+ExecStart=/bin/sh -c '/usr/local/bin/modelprobe -base-url "$BASE_URL" -quiet $( [ -n "$FEISHU_WEBHOOK" ] && echo -webhook "$FEISHU_WEBHOOK" )'

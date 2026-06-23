@@ -1,0 +1,15 @@
+# Fly.io: run modelprobe as a scheduled machine (scale-to-zero, ~free for a tiny prober).
+# Deploy once:  fly launch --no-deploy --copy-config --name modelprobe
+# Then a scheduled machine (every 2h here; Fly schedules are hourly/daily granularity):
+#   fly machine run . --schedule hourly \
+#     -e BASE_URL=https://api.example.com -e MODELPROBE_API_KEY=sk-xxx
+# For sub-hour cadence prefer the systemd timer or docker-compose loop above.
+app = "modelprobe"
+primary_region = "sjc"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[processes]
+  # one-shot probe; the schedule re-creates the machine each tick
+  probe = "-base-url https://api.example.com -quiet"

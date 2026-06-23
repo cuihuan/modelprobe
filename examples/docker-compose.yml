@@ -1,0 +1,14 @@
+# Lightweight always-on prober: a 6MB container that re-probes every 2 minutes.
+# Usage:  MODELPROBE_API_KEY=sk-xxx BASE_URL=https://api.example.com docker compose up -d
+services:
+  modelprobe:
+    build: ..                      # or image: ghcr.io/cuihuan/modelprobe:latest
+    restart: unless-stopped
+    environment:
+      MODELPROBE_API_KEY: ${MODELPROBE_API_KEY:?set MODELPROBE_API_KEY}
+      BASE_URL: ${BASE_URL:?set BASE_URL}
+      FEISHU_WEBHOOK: ${FEISHU_WEBHOOK:-}
+    # The image ENTRYPOINT is modelprobe; loop it every 2 min. -quiet = print only on failure.
+    entrypoint: ["/bin/sh","-c"]
+    command:
+      - 'while true; do /modelprobe -base-url "$$BASE_URL" -quiet $${FEISHU_WEBHOOK:+-webhook "$$FEISHU_WEBHOOK"}; sleep 120; done'

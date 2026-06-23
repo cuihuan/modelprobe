@@ -23,7 +23,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/kaamel/modelprobe/prober"
+	"github.com/cuihuan/modelprobe/prober"
 )
 
 func main() {

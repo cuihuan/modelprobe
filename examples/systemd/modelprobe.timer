@@ -1,0 +1,12 @@
+# Fires modelprobe.service every 2 minutes from this host — a fixed external vantage point.
+[Unit]
+Description=Run modelprobe every 2 minutes
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=2min
+AccuracySec=15s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

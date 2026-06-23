@@ -20,7 +20,7 @@ jobs:
           BASE_URL: https://api.example.com # ← your gateway
           FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }} # optional
         run: |
-          go run github.com/kaamel/modelprobe@latest \
+          go run github.com/cuihuan/modelprobe@latest \
             -base-url "$BASE_URL" \
             ${FEISHU_WEBHOOK:+-webhook "$FEISHU_WEBHOOK"}
           # exits non-zero on any model outage → the workflow run goes red + notifies repo watchers.

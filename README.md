@@ -41,7 +41,7 @@ $ echo $?
 ## Install / run
 
 ```bash
-go install github.com/kaamel/modelprobe@latest      # or: go build -o modelprobe .
+go install github.com/cuihuan/modelprobe@latest      # or: go build -o modelprobe .
 modelprobe -base-url https://api.example.com -api-key sk-xxx
 ```
 
@@ -71,17 +71,27 @@ API key can come from `MODELPROBE_API_KEY` instead of `-api-key`.
 - **`/v1/responses` fallback.** Models that only speak the Responses API (OpenAI `*-pro`/`codex`)
   are probed there automatically; harmless for gateways without that endpoint.
 
-## Docker
+## Deploy (lightweight) — pick by how much infra you want
+
+| Tier | What | When |
+|---|---|---|
+| **0 · GitHub Actions** | `examples/github-actions-probe.yml` → `.github/workflows/`. Free, zero servers, runs on a cron, goes red + Feishu card on outage. | The default. No infra. |
+| **1 · Docker / systemd** | 6 MB scratch image. `examples/docker-compose.yml` (re-probes every 2 min) or `examples/systemd/*` (timer on any $5 VM) for a **fixed external vantage point + sub-5-min cadence**. | Probe from a specific IP/region, often. |
+| **2 · Serverless** | `examples/fly.toml` (Fly scheduled machine), or the static binary on Lambda / Cloud Run Job + scheduler. Scale-to-zero. | Specific cloud region, no always-on cost. |
 
 ```bash
-docker build -t modelprobe tools/modelprobe
+# Docker (image has the binary as ENTRYPOINT)
+docker build -t modelprobe .
 docker run --rm -e MODELPROBE_API_KEY=sk-xxx modelprobe -base-url https://api.example.com
+
+# Or always-on, every 2 min:
+MODELPROBE_API_KEY=sk-xxx BASE_URL=https://api.example.com docker compose -f examples/docker-compose.yml up -d
 ```
 
 ## Library use
 
 ```go
-import "github.com/kaamel/modelprobe/prober"
+import "github.com/cuihuan/modelprobe/prober"
 
 res, err := prober.Probe(ctx, prober.Config{BaseURL: "https://api.example.com", APIKey: key})
 for _, r := range res { /* r.Model, r.OK, r.LatencyMs, r.Via, r.Err */ }
