@@ -61,12 +61,19 @@ type Config struct {
 	SkipModel func(model string) (skip bool, reason string)
 
 	HTTPClient *http.Client // injectable for tests; nil → default with Timeout.
+
+	// UserAgent sent on every request. Empty → DefaultUserAgent. The CLI sets this to
+	// "modelprobe/<version>" so a gateway operator can see which build is probing them.
+	UserAgent string
 }
 
 // DefaultContent / DefaultMaxTokens keep probes cheap by default.
 const (
 	DefaultContent   = "Reply with exactly: pong"
 	DefaultMaxTokens = 16
+	// DefaultUserAgent is used when Config.UserAgent is empty (e.g. library callers
+	// who don't set a version). The CLI overrides it with "modelprobe/<version>".
+	DefaultUserAgent = "modelprobe"
 	// responsesMinTokens: deep-reasoning models (gpt-*-pro) 502 at tiny output budgets on
 	// /v1/responses; floor the responses path at 64. Negligible cost for the few models that use it.
 	responsesMinTokens   = 64
@@ -95,6 +102,9 @@ func (c Config) withDefaults() Config {
 	}
 	if c.HTTPClient == nil {
 		c.HTTPClient = &http.Client{Timeout: c.Timeout}
+	}
+	if c.UserAgent == "" {
+		c.UserAgent = DefaultUserAgent
 	}
 	return c
 }
@@ -232,7 +242,7 @@ func doProbe(ctx context.Context, cfg Config, model, path string, body []byte, v
 	}
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("Authorization", "Bearer "+cfg.APIKey)
-	req.Header.Set("User-Agent", "modelprobe/1.0")
+	req.Header.Set("User-Agent", cfg.UserAgent)
 
 	start := time.Now()
 	resp, err := cfg.HTTPClient.Do(req)
@@ -265,7 +275,7 @@ func DiscoverModels(ctx context.Context, cfg Config) ([]string, error) {
 		return nil, err
 	}
 	req.Header.Set("Authorization", "Bearer "+cfg.APIKey)
-	req.Header.Set("User-Agent", "modelprobe/1.0")
+	req.Header.Set("User-Agent", cfg.UserAgent)
 	resp, err := cfg.HTTPClient.Do(req)
 	if err != nil {
 		return nil, err

@@ -45,13 +45,13 @@ go install github.com/cuihuan/modelprobe@latest      # or: go build -o modelprob
 modelprobe -base-url https://api.example.com -api-key sk-xxx
 ```
 
-API key can come from `MODELPROBE_API_KEY` instead of `-api-key`.
+Base URL and key can come from `MODELPROBE_BASE_URL` / `MODELPROBE_API_KEY` instead of the flags.
 
 ### Flags
 
 | flag | default | meaning |
 |---|---|---|
-| `-base-url` | — | gateway base URL (required) |
+| `-base-url` | `$MODELPROBE_BASE_URL` | gateway base URL (required) |
 | `-api-key` | `$MODELPROBE_API_KEY` | bearer token |
 | `-models` | *(discover)* | comma-separated ids; empty → `GET /v1/models` |
 | `-content` | `Reply with exactly: pong` | probe prompt (keep short) |
@@ -63,6 +63,9 @@ API key can come from `MODELPROBE_API_KEY` instead of `-api-key`.
 | `-json` | `false` | machine-readable output |
 | `-webhook` | — | push a Feishu/Lark result card |
 | `-quiet` | `false` | print only on failure |
+| `-version` | — | print build version and exit |
+
+Exit codes: `0` = all up · `1` = one or more models down · `2` = usage/config or probe error.
 
 ### Notes
 

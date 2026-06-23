@@ -2,7 +2,10 @@
 FROM golang:1.24-alpine AS build
 WORKDIR /src
 COPY . .
-RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /modelprobe .
+# VERSION is stamped into the binary (-version flag + User-Agent). Pass via
+#   docker build --build-arg VERSION=v1.2.3 .
+ARG VERSION=docker
+RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.version=${VERSION}" -o /modelprobe .
 
 FROM scratch
 # CA certs so HTTPS to your gateway works.
