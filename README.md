@@ -100,6 +100,13 @@ res, err := prober.Probe(ctx, prober.Config{BaseURL: "https://api.example.com", 
 for _, r := range res { /* r.Model, r.OK, r.LatencyMs, r.Via, r.Err */ }
 ```
 
+## Related (same author)
+
+modelprobe is the lightweight "is each model up and how fast" layer of a small AI-gateway evaluation toolset:
+
+- **[llm-gateway-bench](https://github.com/cuihuan/llm-gateway-bench)** — when "is it up?" isn't enough: a black-box benchmark of gateway *behavior* (TTFT/throughput, fake-streaming, model-echo, usage inflation, context truncation), with a live leaderboard.
+- **[awesome-ai-gateway](https://github.com/cuihuan/awesome-ai-gateway)** — a curated list of AI gateways with a reproducible cost benchmark and a compliance/security scorecard, to help you *pick* one.
+
 ## License
 
 MIT (or your project's license once extracted to its own repo).
