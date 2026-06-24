@@ -1,0 +1,39 @@
+# goreleaser v2 — cross-platform binaries + checksums on every tag.
+# Build/test locally with: goreleaser release --snapshot --clean
+version: 2
+
+project_name: modelprobe
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - main: .
+    binary: modelprobe
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - darwin
+    goarch:
+      - amd64
+      - arm64
+    # version is stamped into the binary (-version flag + User-Agent); see main.go.
+    ldflags:
+      - -s -w -X main.version={{ .Version }}
+
+archives:
+  - formats: [tar.gz]
+    name_template: "{{ .ProjectName }}_{{ .Os }}_{{ .Arch }}"
+
+checksum:
+  name_template: checksums.txt
+
+release:
+  draft: false
+  prerelease: auto
+
+changelog:
+  use: github
+  sort: asc
