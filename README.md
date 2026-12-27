@@ -120,4 +120,4 @@ All three came out of operating [Runix](https://runixcloud.io), a commercial LLM
 
 ## License
 
-MIT (or your project's license once extracted to its own repo).
+[MIT](LICENSE).
