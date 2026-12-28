@@ -5,8 +5,7 @@
 //
 // It is intentionally generic and stdlib-only so it can run anywhere (a $5 VM, a CI job,
 // a Lambda) and be shared/forked: point it at a base URL + API key and it tells you which
-// models are up. The same core powers Synthorai's internal dial-test, but this package has
-// zero internal dependencies.
+// models are up. This package has zero internal or third-party dependencies.
 //
 // Design choices carried over from production experience:
 //   - Short content + max_tokens cap → cents-per-round, not dollars (keep probes cheap).

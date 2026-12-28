@@ -3,7 +3,6 @@
 [![CI](https://github.com/cuihuan/modelprobe/actions/workflows/ci.yml/badge.svg)](https://github.com/cuihuan/modelprobe/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/cuihuan/modelprobe?sort=semver)](https://github.com/cuihuan/modelprobe/releases/latest)
 [![Go Reference](https://pkg.go.dev/badge/github.com/cuihuan/modelprobe.svg)](https://pkg.go.dev/github.com/cuihuan/modelprobe)
-[![Go Report Card](https://goreportcard.com/badge/github.com/cuihuan/modelprobe)](https://goreportcard.com/report/github.com/cuihuan/modelprobe)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](#license)
 
 A tiny, dependency-free **availability prober for any OpenAI-compatible LLM gateway**.
